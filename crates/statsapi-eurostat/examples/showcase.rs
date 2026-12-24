@@ -8,7 +8,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         time: "2023".into(),
         value,
         flag: payload["status"]["0"].as_str().map(str::to_owned),
-        geo_label: Some("Oberbayern".into()),
+        geo_label: Some("Example Region".into()),
         dataset_label: payload["label"].as_str().map(str::to_owned),
         updated: payload["updated"].as_str().map(str::to_owned),
     };

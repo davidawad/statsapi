@@ -1,6 +1,6 @@
 # statsapi
 
-Typed, blocking Rust clients for 26 public statistics sources (BLS, BEA, Census-adjacent federal datasets, World Bank, WHO, SDMX agencies, CDC and other Socrata portals, education, housing, credit, elections and more), so you can pull official numbers without writing a scraper per agency.
+Typed, blocking Rust clients for 70 public statistics sources (BLS, BEA, Census-adjacent federal datasets, World Bank, WHO, SDMX agencies, CDC and other Socrata portals, education, housing, credit, elections and more), so you can pull official numbers without writing a scraper per agency.
 
 ![Terminal output of the statsapi-bls showcase example: BLS LAUS and CES series, decoded from the crate's synthetic test fixture](docs/showcase/statsapi-bls.png)
 
@@ -18,6 +18,30 @@ statsapi-bea = { git = "https://github.com/davidawad/statsapi", package = "stats
 Pin `rev = "<commit>"` or `tag = "<tag>"` for reproducible builds. Each crate is independent: depend only on the one you need. No crate reads global state; API keys and an optional cache directory are passed by the caller. HTTP is blocking `reqwest` with rustls (no OpenSSL), with jittered retry on 429, 5xx and transport errors.
 
 Build everything: `cargo build --workspace`. The offline tests need no network or keys: `cargo test --workspace`. Live tests are `#[ignore]`d; run them with `cargo test -p <crate> -- --ignored` (keyed sources print `credential_missing` and pass when the key is absent).
+
+## Sources with their own repository
+
+These clients now live in repositories of their own, where fixes land. The copies here still build, so existing git dependencies keep working, but they get no further updates.
+
+| Source | Repository | Crate here |
+| --- | --- | --- |
+| Bureau of Labor Statistics | [bls-rs](https://github.com/davidawad/bls-rs) | `statsapi-bls` |
+| Bureau of Economic Analysis | [bea-rs](https://github.com/davidawad/bea-rs) | `statsapi-bea` |
+| Census Bureau | [census-rs](https://github.com/davidawad/census-rs) | `statsapi-census`, `statsapi-census-bds` |
+| World Bank | [worldbank-rs](https://github.com/davidawad/worldbank-rs) | `statsapi-worldbank` |
+| World Health Organization | [who-gho-rs](https://github.com/davidawad/who-gho-rs) | `statsapi-who-gho` |
+| Eurostat | [eurostat-rs](https://github.com/davidawad/eurostat-rs) | `statsapi-eurostat` |
+| FEMA | [fema-rs](https://github.com/davidawad/fema-rs) | `statsapi-fema` |
+| Environmental Protection Agency | [epa-rs](https://github.com/davidawad/epa-rs) | `statsapi-envirofacts`, `statsapi-epa-aqs` |
+| Internal Revenue Service | [irs-rs](https://github.com/davidawad/irs-rs) | `statsapi-irs-eo`, `statsapi-irs-soi` |
+| Medicare and Medicaid (CMS) | [cms-rs](https://github.com/davidawad/cms-rs) | `statsapi-cms` |
+| FBI Crime Data Explorer | [fbi-cde-rs](https://github.com/davidawad/fbi-cde-rs) | `statsapi-fbi-cde` |
+| Federal Election Commission | [openfec-rs](https://github.com/davidawad/openfec-rs) | `statsapi-openfec` |
+| HUD USER | [hud-user-rs](https://github.com/davidawad/hud-user-rs) | `statsapi-hud-user` |
+| USGS earthquakes | [usgs-earthquakes-rs](https://github.com/davidawad/usgs-earthquakes-rs) | `statsapi-usgs-earthquakes` |
+| NASA POWER | [nasa-power-rs](https://github.com/davidawad/nasa-power-rs) | `statsapi-nasa-power` |
+| GDELT | [gdelt-rs](https://github.com/davidawad/gdelt-rs) | `statsapi-gdelt` |
+| UCDP conflict data | [ucdp-rs](https://github.com/davidawad/ucdp-rs) | `statsapi-ucdp-history` |
 
 ## Crates
 

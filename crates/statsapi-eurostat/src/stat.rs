@@ -113,9 +113,9 @@ mod tests {
             .expect("decodes")
             .expect("has a value");
         assert_eq!(observation.time, "2023");
-        assert!((observation.value - 66600.0).abs() < f64::EPSILON);
+        assert!((observation.value - 12345.0).abs() < f64::EPSILON);
         assert_eq!(observation.flag.as_deref(), Some("p"));
-        assert_eq!(observation.geo_label.as_deref(), Some("Oberbayern"));
+        assert_eq!(observation.geo_label.as_deref(), Some("Example Region"));
     }
 
     #[test]

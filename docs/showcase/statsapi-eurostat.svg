@@ -4,5 +4,5 @@
 <text x="28" y="66" fill="#7f848e" xml:space="preserve">$ cargo run -p statsapi-eurostat --example showcase</text>
 <text x="28" y="92" fill="#d7dae0" xml:space="preserve">Eurostat synthetic GDP</text>
 <text x="28" y="118" fill="#d7dae0" xml:space="preserve">Region           Period            Value</text>
-<text x="28" y="144" fill="#d7dae0" xml:space="preserve">Oberbayern       2023              66600</text>
+<text x="28" y="144" fill="#d7dae0" xml:space="preserve">Example Region   2023              12345</text>
 </svg>
